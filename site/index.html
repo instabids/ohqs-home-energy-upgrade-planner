@@ -6,7 +6,7 @@
     <title>OHQS Home Electrification, HVAC &amp; Water Heater Upgrade Planner — InstaBids Open Source</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie client-side Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner built on OHQS v1.11.1 (59 trade packs, 75 .gov overlays across 45 U.S. states + DC)."
+      content="Zero-dependency, zero-cookie client-side Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner built on OHQS v1.11.2 (59 trade packs, 75 .gov overlays across 45 U.S. states + DC)."
     />
     <link rel="canonical" href="https://instabids.github.io/ohqs-home-energy-upgrade-planner/" />
     <style>
@@ -200,10 +200,10 @@
   <body>
     <header class="hero">
       <div class="wrap">
-        <p class="eyebrow">InstaBids Open Source · OHQS v1.11.1 · Pure-Math Sizing · Zero Storage</p>
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.11.2 · Pure-Math Sizing · Zero Storage</p>
         <h1>Home Electrification, HVAC &amp; Water Heater Upgrade Planner</h1>
         <p class="lead">
-          Size preliminary heat-pump BTU/tonnage, water-heater First Hour Rating (FHR), and 240V electrical panel demand locally in your browser, then pair your sizing notes with 59 published OHQS v1.11.1 residential trade packs and 75 municipal .gov permit overlays across 45 U.S. states + DC. Strictly physical sizing and written scope — zero invented prices or rebate dollars.
+          Size preliminary heat-pump BTU/tonnage, water-heater First Hour Rating (FHR), and 240V electrical panel demand locally in your browser, then pair your sizing notes with 59 published OHQS v1.11.2 residential trade packs and 75 municipal .gov permit overlays across 45 U.S. states + DC. Strictly physical sizing and written scope — zero invented prices or rebate dollars.
         </p>
         <div class="hero-links no-print">
           <a class="btn primary" href="https://instabids.ai/us/calculators" rel="nofollow noopener noreferrer">Live Calculator Directory (229)</a>
@@ -287,13 +287,13 @@
         </section>
       </div>
 
-      <section class="panel" aria-label="OHQS v1.11.1 scope and permit pairing">
-        <h2>4. Pair With OHQS v1.11.1 Trade Scope &amp; Municipal .gov Permit Overlay</h2>
-        <p class="sub">Pick an electrification or whole-home trade pack (59 OHQS v1.11.1 packs) and optional local .gov permit overlay (75 overlays across 45 states + DC).</p>
+      <section class="panel" aria-label="OHQS v1.11.2 scope and permit pairing">
+        <h2>4. Pair With OHQS v1.11.2 Trade Scope &amp; Municipal .gov Permit Overlay</h2>
+        <p class="sub">Pick an electrification or whole-home trade pack (59 OHQS v1.11.2 packs) and optional local .gov permit overlay (75 overlays across 45 states + DC).</p>
         <div class="quick-row no-print" id="quick-packs"></div>
         <div class="two-col no-print" style="margin-bottom:0.9rem;">
           <label class="field">
-            OHQS v1.11.1 Trade Scope Pack (59 Published Packs)
+            OHQS v1.11.2 Trade Scope Pack (59 Published Packs)
             <select id="pack-select"></select>
           </label>
           <label class="field">
@@ -544,7 +544,7 @@
         const sizing = computeSizing();
         const ov = state.overlays.find((o) => o.overlay_id === state.selectedOverlayId);
         return {
-          standard: "OHQS v1.11.1",
+          standard: "OHQS v1.11.2",
           tool: "ohqs-home-energy-upgrade-planner",
           plan_ref: el("plan-ref").value.trim() || "Home Electrification & HVAC Scope Plan",
           pricing_note: "Physical sizing, load calculations, and written scope only — zero equipment prices or rebate dollars estimated.",
@@ -632,7 +632,7 @@
           const lines = [
             "# " + d.plan_ref,
             "",
-            "- **Standard:** OHQS v1.11.1",
+            "- **Standard:** OHQS v1.11.2",
             "- **Selected Trade Pack:** `" + d.selected_pack_id + "`",
             "- **Note:** " + d.pricing_note,
             "",
@@ -659,7 +659,7 @@
       }
 
       boot().catch((err) => {
-        el("permit-summary").textContent = "Unable to load bundled OHQS v1.11.1 snapshots: " + String(err);
+        el("permit-summary").textContent = "Unable to load bundled OHQS v1.11.2 snapshots: " + String(err);
       });
     </script>
   </body>
