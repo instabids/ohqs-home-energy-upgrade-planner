@@ -5,7 +5,7 @@
 
 > **Live Planner:** [instabids.github.io/ohqs-home-energy-upgrade-planner](https://instabids.github.io/ohqs-home-energy-upgrade-planner/)
 
-A zero-dependency, zero-cookie, 100% client-side **Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner** pairing deterministic pure-math residential load sizing with **Open Home Quote Standard (OHQS) `v1.16.0`**.
+A zero-dependency, zero-cookie, 100% client-side **Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner** pairing deterministic pure-math residential load sizing with **Open Home Quote Standard (OHQS) `v1.17.0`**.
 
 ## What It Combines
 
@@ -13,8 +13,8 @@ A zero-dependency, zero-cookie, 100% client-side **Home Electrification, HVAC & 
    - **Heat Pump / HVAC Load:** Preliminary BTU/hr, cooling tonnage, and next nominal half-ton equipment step (parity with InstaBids' 11-language calculator math).
    - **Water Heater / Heat-Pump Water Heater Demand:** Simultaneous peak GPM and recommended storage-tank First Hour Rating (FHR in gallons).
    - **Electrical Service Panel Load & Headroom:** General connected VA, NEC demand-factored general VA, total demand VA, estimated service amperage at 240V, and headroom comparison against existing 100A / 150A / 200A / 400A service capacity.
-2. **Bundled OHQS `v1.16.0` Trade Scope & `.gov` Permit Readiness:**
-   - All **91 published OHQS `v1.16.0` residential trade packs** (including **89 full 5-module packs**) with quick-select buttons for `hvac.replacement`, `water_heater.replacement`, `electrical_panel.replacement`, `residential_solar.installation`, and `insulation.replacement`.
+2. **Bundled OHQS `v1.17.0` Trade Scope & `.gov` Permit Readiness:**
+   - All **95 published OHQS `v1.17.0` residential trade packs** (including **93 full 5-module packs**) with quick-select buttons for `hvac.replacement`, `water_heater.replacement`, `electrical_panel.replacement`, `residential_solar.installation`, and `insulation.replacement`.
    - All **77 published municipal `.gov` permit overlays across 45 U.S. states + Washington, D.C. (`63` cities)** with submittal checklists, technical rules, official `.gov` links, SHA-256 capture digests, and verbatim informational disclaimers.
 3. **Offline Packet Exports:** Print / Save as PDF (`@media print`), download Markdown (`.md`), or download structured JSON (`.json`) directly in the browser with zero cookies, zero browser storage, and zero external requests.
 
@@ -42,4 +42,4 @@ python3 -m http.server 8080 --directory site
 ## License
 
 - Application code & validation tests: [MIT License](LICENSE) — © 2026 InstaBids Labs, Inc.
-- Bundled OHQS `v1.16.0` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)
+- Bundled OHQS `v1.17.0` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)
