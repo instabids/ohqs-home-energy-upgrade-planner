@@ -11,12 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-EXCLUDED_WAVE11_PACKS = {
-    "appliance.repair",
-    "countertop.installation",
-    "handyman.repair",
-    "pest_control.maintenance",
-    "water_damage_restoration.repair",
+EXCLUDED_PACKS = {
+    "asphalt_driveway.replacement",
+    "brick_masonry.repair",
+    "cabinet_refacing.renovation",
+    "carpet.installation",
 }
 REQUIRED_LINKS = [
     "https://instabids.ai/us/calculators",
@@ -33,19 +32,19 @@ def main() -> None:
     packs = packs_doc["packs"]
     overlays = overlays_doc["overlays"]
 
-    assert len(forms) == 50, f"Expected 50 forms, got {len(forms)}"
-    assert len(packs) == 48, f"Expected 48 5-module packs, got {len(packs)}"
-    assert len(overlays) == 57, f"Expected 57 overlays, got {len(overlays)}"
+    assert len(forms) == 55, f"Expected 55 forms, got {len(forms)}"
+    assert len(packs) == 53, f"Expected 53 5-module packs, got {len(packs)}"
+    assert len(overlays) == 67, f"Expected 67 overlays, got {len(overlays)}"
 
     form_ids = {f["pack_id"] for f in forms}
-    assert not (form_ids & EXCLUDED_WAVE11_PACKS), f"Excluded Wave 11 pack leaked: {form_ids & EXCLUDED_WAVE11_PACKS}"
+    assert not (form_ids & EXCLUDED_PACKS), f"Excluded Wave 14 pack leaked: {form_ids & EXCLUDED_PACKS}"
     for req in ("chimney.repair", "mold_remediation.repair", "septic_system.repair"):
         assert req in form_ids, f"Missing newly published pack {req}"
 
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
-    assert len(states) == 36 and "DC" in states, f"Expected 36 jurisdictions, got {len(states)}"
-    assert len(cities) == 43, f"Expected 43 cities, got {len(cities)}"
+    assert len(states) == 46 and "DC" in states, f"Expected 46 jurisdictions, got {len(states)}"
+    assert len(cities) == 53, f"Expected 53 cities, got {len(cities)}"
     assert not (states & EXCLUDED_STATES), f"Excluded state leaked: {states & EXCLUDED_STATES}"
 
     html = (SITE / "index.html").read_text(encoding="utf-8")
