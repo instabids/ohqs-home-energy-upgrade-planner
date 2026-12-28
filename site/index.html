@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Home Electrification, HVAC &amp; Water Heater Upgrade Planner — InstaBids Open Source</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie client-side Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner built on OHQS v1.8.0 (50 trade packs, 57 .gov overlays across 35 U.S. states + DC)."
+    />
+    <link rel="canonical" href="https://instabids.github.io/ohqs-home-energy-upgrade-planner/" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --hero-bg: #0f172a;
+        --hero-ink: #f8fafc;
+        --ok-bg: #dcfce7;
+        --ok-ink: #166534;
+        --warn-bg: #fef3c7;
+        --warn-ink: #92400e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header.hero {
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        padding: 2rem 1.25rem 1.75rem;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; }
+      .eyebrow {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5eead4;
+        font-weight: 700;
+        margin: 0 0 0.35rem;
+      }
+      h1 { margin: 0 0 0.5rem; font-size: 1.8rem; letter-spacing: -0.02em; }
+      .lead { margin: 0 0 1rem; color: #cbd5e1; max-width: 82ch; font-size: 0.96rem; }
+      .hero-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .btn, a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.48rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn.primary, a.btn.primary { background: #14b8a6; border-color: #14b8a6; color: #042f2e; }
+      .btn.light { background: #ffffff; color: var(--ink); border-color: #cbd5e1; }
+      .btn.light:hover { background: #f1f5f9; }
+      .btn.pill { border-radius: 999px; font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+      .btn.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      main { padding: 1.5rem 1.25rem 3rem; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .panel h2 { margin: 0 0 0.45rem; font-size: 1.14rem; }
+      .sub { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.87rem; }
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.1rem;
+        margin-bottom: 1.25rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 1.1rem;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+      }
+      label.field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      input[type="number"], input[type="text"], select {
+        width: 100%;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      .result-box {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.75rem 0.9rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+      .result-kv strong { display: block; font-size: 1.12rem; color: var(--ink); }
+      .result-kv span { font-size: 0.76rem; color: var(--muted); }
+      .badge {
+        display: inline-block;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+      .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.85rem;
+      }
+      .quick-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: 0.86rem;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fcfdff;
+      }
+      .checklist input[type="checkbox"] { margin-top: 0.22rem; flex-shrink: 0; }
+      .bullet-list { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: 0.84rem; }
+      .bullet-list a { color: var(--accent); word-break: break-all; }
+      .sha-list {
+        margin: 0.45rem 0 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .disclaimer {
+        background: var(--accent-soft);
+        border: 1px solid #99f6e4;
+        border-radius: 8px;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.82rem;
+        color: #134e4a;
+        margin-top: 0.8rem;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--accent); }
+      @media print {
+        header.hero { background: #ffffff; color: #0f172a; border-bottom: 2px solid #0f172a; padding: 0.75rem 0; }
+        .lead, .eyebrow { color: #334155; }
+        .no-print { display: none !important; }
+        .panel { break-inside: avoid; border-color: #cbd5e1; }
+        body { background: #ffffff; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.8.0 · Pure-Math Sizing · Zero Storage</p>
+        <h1>Home Electrification, HVAC &amp; Water Heater Upgrade Planner</h1>
+        <p class="lead">
+          Size preliminary heat-pump BTU/tonnage, water-heater First Hour Rating (FHR), and 240V electrical panel demand locally in your browser, then pair your sizing notes with 50 published OHQS v1.8.0 residential trade packs and 57 municipal .gov permit overlays across 35 U.S. states + DC. Strictly physical sizing and written scope — zero invented prices or rebate dollars.
+        </p>
+        <div class="hero-links no-print">
+          <a class="btn primary" href="https://instabids.ai/us/calculators" rel="nofollow noopener noreferrer">Live Calculator Directory (225+)</a>
+          <a class="btn" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Contractor Bid-Sheet Builder</a>
+          <a class="btn" href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Hub</a>
+          <a class="btn" href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>
+          <a class="btn" href="https://github.com/instabids/ohqs-home-energy-upgrade-planner" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel no-print" aria-label="Export actions">
+        <div class="toolbar" style="margin-bottom:0;">
+          <div style="flex:1 1 280px;">
+            <label class="field">
+              Upgrade Plan Reference (Local Print Label Only)
+              <input id="plan-ref" type="text" placeholder="e.g. Whole-Home Heat Pump + 200A Panel Scope Brief" />
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" class="btn light" id="btn-export-md">Download Plan (.md)</button>
+            <button type="button" class="btn light" id="btn-export-json">Download Plan (.json)</button>
+            <button type="button" class="btn primary" id="btn-print">Print / Save PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="three-col">
+        <section class="panel" aria-label="Heat pump and HVAC sizing">
+          <h2>1. Heat Pump / HVAC Preliminary Load</h2>
+          <p class="sub">Rule-of-thumb cooling/heating sizing prior to an ACCA Manual J calculation.</p>
+          <div class="form-grid">
+            <label class="field">Conditioned Area (sq ft)<input id="hvac-sqft" type="number" min="100" max="20000" value="2000" /></label>
+            <label class="field">Ceiling Height (ft)<input id="hvac-height" type="number" min="6" max="24" step="0.5" value="8" /></label>
+            <label class="field" style="grid-column:1 / -1;">Climate Baseline (BTU/hr per sq ft)<input id="hvac-factor" type="number" min="10" max="60" value="25" /></label>
+          </div>
+          <div class="result-box">
+            <div class="result-kv"><strong id="out-hvac-btu">50,000</strong><span>Preliminary Load (BTU/hr)</span></div>
+            <div class="result-kv"><strong id="out-hvac-tons">4.17</strong><span>Estimated Tonnage</span></div>
+            <div class="result-kv" style="grid-column:1 / -1;"><strong id="out-hvac-step">4.5 tons</strong><span>Next Nominal Half-Ton Step</span></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Water heater sizing">
+          <h2>2. Water Heater / HPWH Sizing</h2>
+          <p class="sub">Simultaneous peak flow (GPM) and recommended tank First Hour Rating (FHR).</p>
+          <div class="form-grid">
+            <label class="field">Household Occupants<input id="wh-occ" type="number" min="1" max="20" value="4" /></label>
+            <label class="field">Simultaneous Showers<input id="wh-showers" type="number" min="0" max="8" value="2" /></label>
+            <label class="field">Simultaneous Faucets<input id="wh-faucets" type="number" min="0" max="8" value="1" /></label>
+            <label class="field">Shower Flow (GPM)<input id="wh-sgpm" type="number" min="0.5" max="5" step="0.1" value="2.0" /></label>
+          </div>
+          <div class="result-box">
+            <div class="result-kv"><strong id="out-wh-gpm">5.00 GPM</strong><span>Simultaneous Peak Flow</span></div>
+            <div class="result-kv"><strong id="out-wh-fhr">88 gal</strong><span>Recommended Tank FHR</span></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Electrical panel demand">
+          <h2>3. Electrical Panel Demand (240V)</h2>
+          <p class="sub">Preliminary NEC general + fixed appliance VA demand vs existing main service.</p>
+          <div class="form-grid">
+            <label class="field">Conditioned Area (sq ft)<input id="ep-sqft" type="number" min="100" max="20000" value="2000" /></label>
+            <label class="field">Fixed Appliances (VA)<input id="ep-fixed" type="number" min="0" max="100000" step="500" value="14000" /></label>
+            <label class="field">20A Kitchen + Laundry Circuits<input id="ep-circuits" type="number" min="0" max="12" value="3" /></label>
+            <label class="field">Existing Main Service (A)
+              <select id="ep-service">
+                <option value="100">100A Service</option>
+                <option value="150">150A Service</option>
+                <option value="200" selected>200A Service</option>
+                <option value="400">400A Service</option>
+              </select>
+            </label>
+          </div>
+          <div class="result-box">
+            <div class="result-kv"><strong id="out-ep-va">19,625 VA</strong><span>Total Demand VA</span></div>
+            <div class="result-kv"><strong id="out-ep-amps">81.8 A</strong><span>Estimated Demand @ 240V</span></div>
+            <div class="result-kv" style="grid-column:1 / -1;"><span id="out-ep-status" class="badge ok">Headroom available — confirm with NEC Article 220 load study</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" aria-label="OHQS v1.8.0 scope and permit pairing">
+        <h2>4. Pair With OHQS v1.8.0 Trade Scope &amp; Municipal .gov Permit Overlay</h2>
+        <p class="sub">Pick an electrification or whole-home trade pack (50 OHQS v1.8.0 packs) and optional local .gov permit overlay (57 overlays across 35 states + DC).</p>
+        <div class="quick-row no-print" id="quick-packs"></div>
+        <div class="two-col no-print" style="margin-bottom:0.9rem;">
+          <label class="field">
+            OHQS v1.8.0 Trade Scope Pack (50 Published Packs)
+            <select id="pack-select"></select>
+          </label>
+          <label class="field">
+            Municipal .gov Permit Overlay (57 Overlays · 35 States + DC)
+            <select id="overlay-select"></select>
+          </label>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 style="margin:0.2rem 0 0.4rem;font-size:0.96rem;">Written Scope &amp; Panel Readiness Checklist</h3>
+            <ul id="scope-checklist" class="checklist"></ul>
+          </div>
+          <div>
+            <h3 style="margin:0.2rem 0 0.4rem;font-size:0.96rem;">Municipal .gov Permit Submittal &amp; Provenance</h3>
+            <div id="permit-summary" style="font-size:0.86rem;margin-bottom:0.55rem;"></div>
+            <ul id="permit-submittals" class="checklist"></ul>
+            <ul id="permit-sources" class="bullet-list"></ul>
+            <div id="permit-shas" class="sha-list"></div>
+            <div id="permit-disclaimer" class="disclaimer"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Maintained openly by <strong>InstaBids Labs, Inc.</strong> ·
+        <a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a> ·
+        <a href="https://instabids.ai/us/calculators" rel="nofollow noopener noreferrer">Live Calculators</a> ·
+        <a href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Bid-Sheet Builder</a> ·
+        <a href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a>.
+        Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.
+      </footer>
+    </main>
+
+    <script>
+      const FEATURED_PACKS = [
+        { id: "hvac.replacement", label: "HVAC / Heat Pump" },
+        { id: "water_heater.replacement", label: "Water Heater" },
+        { id: "electrical_panel.replacement", label: "Electrical Panel" },
+        { id: "residential_solar.installation", label: "Solar" },
+        { id: "insulation.replacement", label: "Insulation" }
+      ];
+
+      const state = {
+        forms: [],
+        packsById: new Map(),
+        overlays: [],
+        defaultDisclaimer: "",
+        selectedPackId: "hvac.replacement",
+        selectedOverlayId: "",
+        scopeReady: new Set(),
+        permitReady: new Set()
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function roundTo(v, digits) {
+        const f = Math.pow(10, digits);
+        return Math.round((v + Number.EPSILON) * f) / f;
+      }
+
+      function getEn(v) {
+        if (!v) return "";
+        if (typeof v === "string") return v;
+        if (typeof v === "object" && typeof v.en === "string") return v.en;
+        return "";
+      }
+
+      function formatPack(id) {
+        return id.replace(/\./g, " — ").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function computeSizing() {
+        const hvacSqft = Math.max(100, Number(el("hvac-sqft").value) || 2000);
+        const hvacHeight = Math.max(6, Number(el("hvac-height").value) || 8);
+        const hvacFactor = Math.max(10, Number(el("hvac-factor").value) || 25);
+        const rawBtu = hvacSqft * hvacFactor * (hvacHeight / 8);
+        const btu = Math.round(rawBtu);
+        const rawTons = rawBtu / 12000;
+        const tons = roundTo(rawTons, 2);
+        const halfTon = roundTo(Math.ceil(roundTo(rawTons * 2, 9)) / 2, 1);
+
+        el("out-hvac-btu").textContent = btu.toLocaleString("en-US");
+        el("out-hvac-tons").textContent = tons.toFixed(2);
+        el("out-hvac-step").textContent = halfTon.toFixed(1) + " tons";
+
+        const occ = Math.max(1, Math.round(Number(el("wh-occ").value) || 4));
+        const showers = Math.max(0, Math.round(Number(el("wh-showers").value) || 0));
+        const faucets = Math.max(0, Math.round(Number(el("wh-faucets").value) || 0));
+        const sGpm = Math.max(0.5, Number(el("wh-sgpm").value) || 2.0);
+        const gpm = roundTo(showers * sGpm + faucets * 1.0, 2);
+        const fhr = Math.max(40, 20 + occ * 12 + showers * 10);
+
+        el("out-wh-gpm").textContent = gpm.toFixed(2) + " GPM";
+        el("out-wh-fhr").textContent = fhr + " gal";
+
+        const epSqft = Math.max(100, Number(el("ep-sqft").value) || 2000);
+        const epFixed = Math.max(0, Number(el("ep-fixed").value) || 0);
+        const epCircuits = Math.max(0, Math.round(Number(el("ep-circuits").value) || 0));
+        const epService = Math.max(60, Number(el("ep-service").value) || 200);
+        const generalVa = epSqft * 3 + epCircuits * 1500;
+        const demandGeneral = Math.min(3000, generalVa) + Math.max(0, generalVa - 3000) * 0.35;
+        const totalVa = Math.round(demandGeneral + epFixed);
+        const estAmps = roundTo(totalVa / 240, 1);
+        const pct = roundTo((estAmps / epService) * 100, 1);
+
+        el("out-ep-va").textContent = totalVa.toLocaleString("en-US") + " VA";
+        el("out-ep-amps").textContent = estAmps.toFixed(1) + " A";
+        const badge = el("out-ep-status");
+        if (pct > 80) {
+          badge.className = "badge warn";
+          badge.textContent = pct + "% of " + epService + "A service — ask electrician about load-management or panel upgrade";
+        } else {
+          badge.className = "badge ok";
+          badge.textContent = pct + "% of " + epService + "A service — confirm final capacity via NEC Article 220 load calculation";
+        }
+
+        return {
+          hvac: { conditioned_sqft: hvacSqft, ceiling_height_ft: hvacHeight, btu_per_sqft: hvacFactor, estimated_btu_per_hr: btu, estimated_tons: tons, nominal_half_ton_step: halfTon },
+          water_heater: { occupants: occ, simultaneous_showers: showers, simultaneous_faucets: faucets, shower_gpm: sGpm, peak_demand_gpm: gpm, recommended_tank_fhr_gallons: fhr },
+          electrical_panel: { conditioned_sqft: epSqft, circuits_20a: epCircuits, fixed_appliances_va: epFixed, total_demand_va: totalVa, estimated_amps_240v: estAmps, existing_service_amps: epService, utilization_percent: pct }
+        };
+      }
+
+      function renderQuickButtons() {
+        const host = el("quick-packs");
+        host.textContent = "";
+        for (const item of FEATURED_PACKS) {
+          if (!state.forms.some((f) => f.pack_id === item.id)) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn light pill" + (state.selectedPackId === item.id ? " active" : "");
+          btn.textContent = item.label;
+          btn.addEventListener("click", () => {
+            state.selectedPackId = item.id;
+            el("pack-select").value = item.id;
+            syncOverlayForPack();
+            renderQuickButtons();
+            renderScopeAndPermit();
+          });
+          host.appendChild(btn);
+        }
+      }
+
+      function syncOverlayForPack() {
+        const match = state.overlays.find((o) => (o.pack_ids || []).includes(state.selectedPackId));
+        state.selectedOverlayId = match ? match.overlay_id : "";
+        el("overlay-select").value = state.selectedOverlayId;
+      }
+
+      function renderScopeAndPermit() {
+        const list = el("scope-checklist");
+        list.textContent = "";
+        const pack = state.packsById.get(state.selectedPackId);
+        const form = state.forms.find((f) => f.pack_id === state.selectedPackId);
+
+        const items = [];
+        if (pack && Array.isArray(pack.scope_items) && pack.scope_items.length > 0) {
+          for (const si of pack.scope_items) {
+            items.push({ key: state.selectedPackId + "::" + si.id, text: getEn(si.public_text) });
+          }
+        } else if (form && Array.isArray(form.questions)) {
+          for (const q of form.questions.slice(0, 8)) {
+            items.push({ key: state.selectedPackId + "::" + q.id, text: getEn(q.label) + ": " + getEn(q.ask) });
+          }
+        }
+        for (const item of items) {
+          const li = document.createElement("li");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = state.scopeReady.has(item.key);
+          cb.addEventListener("change", () => {
+            if (cb.checked) state.scopeReady.add(item.key);
+            else state.scopeReady.delete(item.key);
+          });
+          const span = document.createElement("span");
+          span.textContent = item.text;
+          li.appendChild(cb);
+          li.appendChild(span);
+          list.appendChild(li);
+        }
+
+        const ov = state.overlays.find((o) => o.overlay_id === state.selectedOverlayId);
+        const pSum = el("permit-summary");
+        const pSub = el("permit-submittals");
+        const pSrc = el("permit-sources");
+        const pSha = el("permit-shas");
+        const pDis = el("permit-disclaimer");
+        pSum.textContent = "";
+        pSub.textContent = "";
+        pSrc.textContent = "";
+        pSha.textContent = "";
+
+        if (!ov) {
+          pSum.textContent = "Nationwide baseline selected. Confirm local electrical, mechanical, and plumbing permit rules directly with your municipal building department.";
+          pDis.textContent = state.defaultDisclaimer;
+          return;
+        }
+
+        const strong = document.createElement("strong");
+        strong.textContent = ov.city + ", " + ov.state + " — " + ov.local_building_department + ": ";
+        pSum.appendChild(strong);
+        pSum.appendChild(document.createTextNode(getEn(ov.permit_required_summary)));
+
+        (ov.submittal_checklist || []).forEach((txt, idx) => {
+          const key = ov.overlay_id + "::" + idx;
+          const li = document.createElement("li");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = state.permitReady.has(key);
+          cb.addEventListener("change", () => {
+            if (cb.checked) state.permitReady.add(key);
+            else state.permitReady.delete(key);
+          });
+          const span = document.createElement("span");
+          span.textContent = txt;
+          li.appendChild(cb);
+          li.appendChild(span);
+          pSub.appendChild(li);
+        });
+
+        for (const u of ov.source_urls || []) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = u;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = u;
+          li.appendChild(a);
+          pSrc.appendChild(li);
+        }
+
+        const shaEntries = Object.entries(ov.capture_sha256s || {});
+        if (shaEntries.length > 0) {
+          const head = document.createElement("div");
+          head.textContent = "Primary-source SHA-256 digests:";
+          pSha.appendChild(head);
+          for (const [k, d] of shaEntries) {
+            const row = document.createElement("div");
+            row.textContent = k + ": " + d;
+            pSha.appendChild(row);
+          }
+        }
+        pDis.textContent = ov.public_disclaimer || state.defaultDisclaimer;
+      }
+
+      function buildPayload() {
+        const sizing = computeSizing();
+        const ov = state.overlays.find((o) => o.overlay_id === state.selectedOverlayId);
+        return {
+          standard: "OHQS v1.8.0",
+          tool: "ohqs-home-energy-upgrade-planner",
+          plan_ref: el("plan-ref").value.trim() || "Home Electrification & HVAC Scope Plan",
+          pricing_note: "Physical sizing, load calculations, and written scope only — zero equipment prices or rebate dollars estimated.",
+          sizing,
+          selected_pack_id: state.selectedPackId,
+          overlay: ov
+            ? {
+                overlay_id: ov.overlay_id,
+                city: ov.city,
+                state: ov.state,
+                department: ov.local_building_department,
+                source_urls: ov.source_urls,
+                public_disclaimer: ov.public_disclaimer
+              }
+            : null
+        };
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      async function boot() {
+        const [formsRes, packsRes, overlaysRes] = await Promise.all([
+          fetch("./forms.json"),
+          fetch("./five-module-packs.v1.json"),
+          fetch("./city-overlays.v1.json")
+        ]);
+        state.forms = (await formsRes.json()).slice().sort((a, b) => a.pack_id.localeCompare(b.pack_id));
+        const packsDoc = await packsRes.json();
+        for (const p of packsDoc.packs || []) state.packsById.set(p.pack_id, p);
+        const overlaysDoc = await overlaysRes.json();
+        state.overlays = (overlaysDoc.overlays || []).slice().sort((a, b) =>
+          (a.state + " " + a.city + " " + a.trade_slug).localeCompare(b.state + " " + b.city + " " + b.trade_slug)
+        );
+        state.defaultDisclaimer = overlaysDoc.default_public_disclaimer || "";
+
+        const packSel = el("pack-select");
+        packSel.textContent = "";
+        for (const f of state.forms) {
+          const opt = document.createElement("option");
+          opt.value = f.pack_id;
+          opt.textContent = formatPack(f.pack_id) + (state.packsById.has(f.pack_id) ? " (5-module)" : " (form)");
+          packSel.appendChild(opt);
+        }
+        packSel.value = state.selectedPackId;
+
+        const ovSel = el("overlay-select");
+        ovSel.textContent = "";
+        const none = document.createElement("option");
+        none.value = "";
+        none.textContent = "Nationwide Baseline (No City Overlay)";
+        ovSel.appendChild(none);
+        for (const o of state.overlays) {
+          const opt = document.createElement("option");
+          opt.value = o.overlay_id;
+          opt.textContent = o.city + ", " + o.state + " — " + o.trade_slug;
+          ovSel.appendChild(opt);
+        }
+
+        for (const id of ["hvac-sqft", "hvac-height", "hvac-factor", "wh-occ", "wh-showers", "wh-faucets", "wh-sgpm", "ep-sqft", "ep-fixed", "ep-circuits", "ep-service"]) {
+          el(id).addEventListener("input", computeSizing);
+          el(id).addEventListener("change", computeSizing);
+        }
+        packSel.addEventListener("change", () => {
+          state.selectedPackId = packSel.value;
+          syncOverlayForPack();
+          renderQuickButtons();
+          renderScopeAndPermit();
+        });
+        ovSel.addEventListener("change", () => {
+          state.selectedOverlayId = ovSel.value;
+          renderScopeAndPermit();
+        });
+        el("btn-export-md").addEventListener("click", () => {
+          const d = buildPayload();
+          const lines = [
+            "# " + d.plan_ref,
+            "",
+            "- **Standard:** OHQS v1.8.0",
+            "- **Selected Trade Pack:** `" + d.selected_pack_id + "`",
+            "- **Note:** " + d.pricing_note,
+            "",
+            "## Pure-Math Sizing Summary",
+            "",
+            "- **Heat Pump / HVAC:** " + d.sizing.hvac.estimated_btu_per_hr + " BTU/hr (" + d.sizing.hvac.estimated_tons + " tons; nominal step " + d.sizing.hvac.nominal_half_ton_step + " tons)",
+            "- **Water Heater:** " + d.sizing.water_heater.peak_demand_gpm + " GPM peak flow; recommended tank FHR " + d.sizing.water_heater.recommended_tank_fhr_gallons + " gal",
+            "- **Electrical Panel (240V):** " + d.sizing.electrical_panel.total_demand_va + " VA (" + d.sizing.electrical_panel.estimated_amps_240v + " A vs " + d.sizing.electrical_panel.existing_service_amps + "A main = " + d.sizing.electrical_panel.utilization_percent + "%)"
+          ];
+          if (d.overlay) {
+            lines.push("", "## Municipal Permit Overlay", "", "- " + d.overlay.city + ", " + d.overlay.state + " — " + d.overlay.department, "", d.overlay.public_disclaimer);
+          }
+          downloadFile("home-energy-upgrade-plan.md", lines.join("\n") + "\n", "text/markdown;charset=utf-8");
+        });
+        el("btn-export-json").addEventListener("click", () => {
+          downloadFile("home-energy-upgrade-plan.json", JSON.stringify(buildPayload(), null, 2) + "\n", "application/json;charset=utf-8");
+        });
+        el("btn-print").addEventListener("click", () => window.print());
+
+        computeSizing();
+        syncOverlayForPack();
+        renderQuickButtons();
+        renderScopeAndPermit();
+      }
+
+      boot().catch((err) => {
+        el("permit-summary").textContent = "Unable to load bundled OHQS v1.8.0 snapshots: " + String(err);
+      });
+    </script>
+  </body>
+</html>
