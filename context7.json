@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "OHQS Home Electrification, HVAC & Water Heater Upgrade Planner",
-  "description": "Zero-dependency, zero-cookie client-side Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner combining deterministic pure-math sizing (heat pump BTU/tonnage, water heater first-hour rating, electrical service panel demand) with bundled OHQS v1.9.0 (55 trade packs, 53 live 5-module packs, and 67 published municipal .gov permit overlays across 45 U.S. states + DC). Zero invented prices or rebate dollars, zero browser storage.",
+  "description": "Zero-dependency, zero-cookie client-side Home Electrification, HVAC & Water Heater Scope + Permit Readiness Planner combining deterministic pure-math sizing (heat pump BTU/tonnage, water heater first-hour rating, electrical service panel demand) with bundled OHQS v1.10.0 (59 trade packs, 57 live 5-module packs, and 71 published municipal .gov permit overlays across 45 U.S. states + DC). Zero invented prices or rebate dollars, zero browser storage.",
   "folders": ["site", "tests"],
   "excludeFolders": [".git", ".github"],
   "rules": [
